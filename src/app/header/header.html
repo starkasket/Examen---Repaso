@@ -1,0 +1,12 @@
+<div class="nav bg-primary">
+    <p class="text-white mt-3 mx-4 fs-4 fst-italic">{{ 'generic.website' | capitalize }}</p>
+    <div class="ms-auto d-flex align-items-center gap-3">
+     <button *ngIf="!session" class="btn btn-primary btn-outline-light mt-3 mx-3" (click)="Login()">Iniciar
+            sesión (Employees only)</button>
+
+
+        <button *ngIf="session" class="btn btn-primary btn-outline-light mt-3 mx-3" (click)="Logout()">Cerrar
+            sesión</button>
+    </div>
+</div>
+

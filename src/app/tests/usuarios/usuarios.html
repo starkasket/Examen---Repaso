@@ -1,0 +1,61 @@
+<p-toast />
+
+<p-button label="Nuevo Empleado" class="ms-2" severity="info" (click)="nuevo()"></p-button>
+
+<div>
+    <p-table [value]="users">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Acciones</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-user let-i="rowIndex">
+            <tr>
+                <td>{{user.name}}</td>
+                <td>{{user.email}}</td>
+                <td><p-button label="Editar" (click)="openModal(user, i)"></p-button></td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+
+<p-dialog header="Usuario" [(visible)]="modalVisible" [modal]="true" [closable]=false>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div [formGroup]="userForm" class="p-field">
+                <label for="name" class="form-label fw-bold ms-3"> Nombre</label> <br>
+                <input type="text" id="name" pInputText formControlName="name"
+                    [ngClass]="{'is-invalid': userForm.get('name')?.touched  && userForm.get('name')?.invalid}">
+                <div *ngIf="userForm.get('name')?.touched && userForm.get('name')?.invalid" style="color: red;">
+                    El nombre es obligatorio.
+                </div>
+            </div>
+        </div>
+
+
+ <div class="col-md-6 mb-3">
+            <div [formGroup]="userForm" class="p-field">
+                <label for="email" class="form-label fw-bold"> Correo</label><br>
+                <input type="text" id="email" pInputText formControlName="email"
+                    [ngClass]="{'is-invalid': userForm.get('email')?.touched  && userForm.get('email')?.invalid}">
+                <div ng-show="userForm.email.$error.required"
+                    *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid || userForm.get('email')?.hasError('email')"
+                    style="color: red;">El correo debe ser válido. Es obligatorio.</div>
+            </div>
+           </div> 
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <p-button label="Cancelar" class="p-button-text " (click)="modalVisible = false"
+                severity="danger"></p-button>
+            <p-button label="Eliminar" class="p-button-text "
+                *ngIf="selectedUserIndex !== null &&  users[selectedUserIndex]?.id !== undefined"
+                (click)="eliminar(users[selectedUserIndex].id)" severity="warn"></p-button>
+            <p-button label="Guardar" class="p-button-primary ml-2" (click)="save()" severity="success"></p-button>
+        </div>
+
+
+</p-dialog>
